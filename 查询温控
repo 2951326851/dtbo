@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# 定义要查询的 thermal_zone 类型
+types=("shell_front" "shell_frame" "shell_back")
+
+# 遍历每个 thermal_zone 类型
+while(true)
+do
+    for type in "${types[@]}"
+    do
+        # 查找匹配的 thermal_zone
+        zones=$(grep -l "$type" /sys/class/thermal/thermal_zone*/type)
+        
+        # 遍历每个匹配的 thermal_zone
+        for zone in $zones
+        do
+            # 获取温度值
+            temp=$(cat "${zone/"/type"/"/temp"}")
+            echo "Type: $type, Temp: $temp"
+        done
+    done
+    shell_temp=$(cat /proc/shell-temp)
+    echo "Type: shell_temp, Temp: $shell_temp"
+    sleep 0.5
+    clear
+done
